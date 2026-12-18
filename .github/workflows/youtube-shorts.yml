@@ -28,9 +28,6 @@ jobs:
     name: Research and render drafts
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    defaults:
-      run:
-        working-directory: youtube-shorts-automation
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -39,7 +36,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: youtube-shorts-automation/requirements.txt
+          cache-dependency-path: requirements.txt
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Install free media tools
@@ -103,7 +100,7 @@ jobs:
       - name: Restore recent channel performance signals
         uses: actions/cache/restore@v4
         with:
-          path: youtube-shorts-automation/data/performance.json
+          path: data/performance.json
           key: shorts-performance-${{ github.run_id }}
           restore-keys: shorts-performance-
       - name: Prepare three original Shorts
@@ -122,7 +119,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shorts-outbox
-          path: youtube-shorts-automation/outbox/
+          path: outbox/
           if-no-files-found: error
           retention-days: 7
 
@@ -138,9 +135,6 @@ jobs:
     timeout-minutes: 60
     environment:
       name: youtube-publishing
-    defaults:
-      run:
-        working-directory: youtube-shorts-automation
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -148,13 +142,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: shorts-outbox
-          path: youtube-shorts-automation/outbox
+          path: outbox
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: youtube-shorts-automation/requirements.txt
+          cache-dependency-path: requirements.txt
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Upload one private test and verify through YouTube API
@@ -185,16 +179,16 @@ jobs:
           --report outbox/publish-report.json
           --approve
       - name: Save publication and performance report
-        if: always() && hashFiles('youtube-shorts-automation/outbox/publish-report.json') != ''
+        if: always() && hashFiles('outbox/publish-report.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: shorts-publish-report
-          path: youtube-shorts-automation/outbox/publish-report.json
+          path: outbox/publish-report.json
           if-no-files-found: warn
           retention-days: 30
       - name: Save performance signals for future scripts
-        if: success() && hashFiles('youtube-shorts-automation/data/performance.json') != ''
+        if: success() && hashFiles('data/performance.json') != ''
         uses: actions/cache/save@v4
         with:
-          path: youtube-shorts-automation/data/performance.json
+          path: data/performance.json
           key: shorts-performance-${{ github.run_id }}

@@ -53,7 +53,7 @@ The app contacts Ollama at `http://127.0.0.1:11434` by default. The default `lla
 ## Configure YouTube authorization (one time)
 
 1. In Google Cloud Console, create a project, enable **YouTube Data API v3** and **YouTube Analytics API**, and configure the OAuth consent screen.
-2. Create an OAuth client ID for a **Desktop app** and download its client JSON as `youtube-shorts-automation/client_secret.json`. Keep it out of Git.
+2. Create an OAuth client ID for a **Desktop app** and download its client JSON as `client_secret.json` in the repository root. Keep it out of Git.
 3. Configure an API key for the enabled YouTube Data API. Restrict it to the YouTube Data API where Google Cloud permits. This key is only used for public trend research, not channel access.
 4. In this directory, create a virtual environment and install dependencies:
 
