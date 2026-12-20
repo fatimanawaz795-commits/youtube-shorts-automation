@@ -1,13 +1,23 @@
+# Secrets and credentials - never commit
 .env
+client_secret*.json
+token*.json
+*token*.json
+credentials*.json
+
+# Local state and generated output (private channel analytics)
+data/
+out/
 *.json.tmp
+
+# Python
 .venv/
 __pycache__/
+*.pyc
 .pytest_cache/
-outbox/
-data/
+
+# Media is never produced by this project, keep it out of Git regardless
 *.mp4
 *.wav
 *.srt
 *.jpg
-client_secret*.json
-token*.json
